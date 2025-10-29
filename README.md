@@ -1,7 +1,10 @@
-`Autor: Filipe Sacchet Kaizer`
+# 🧠 Article Generator
 
-# Article Generator
-Sistema multiagentes utilizando o CrewAI para geração de artigos.
+Sistema multiagentes utilizando **CrewAI** para geração automática de artigos científicos com o auxílio em informações obtidas da Wikipedia e modelos de linguagem hospedados no **OpenRouter**.
+
+**Autor:** Filipe Sacchet Kaizer  
+
+---
 
 ## 🚀 Clonando o projeto
 
@@ -11,7 +14,8 @@ Para trabalhar com os arquivos deste projeto, primeiro realize a clonagem do rep
 git clone https://github.com/filipeKaizer/CrewAI.git
 ~~~
 
-Saída esperada
+Saída esperada:
+
 ~~~bash
 Cloning into 'CrewAI'...
 remote: Enumerating objects: 38, done.
@@ -22,71 +26,85 @@ Receiving objects: 100% (38/38), 10.02 KiB | 539.00 KiB/s, done.
 Resolving deltas: 100% (10/10), done.
 ~~~
 
-Para confirmar que o repositório foi clonado corretamente, liste os diretórios disponíveis com o comando `dir` (Windows) ou `ls` (Linux/macOS).
-Você deverá visualizar a pasta CrewAI, entre outras:
+Para confirmar que o repositório foi clonado corretamente, liste os diretórios disponíveis com o comando `dir` (Windows) ou `ls` (Linux/macOS).  
+Você deverá visualizar a pasta **CrewAI**, entre outras:
 
 ~~~bash
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
-d-----        29/10/2025     15:26                CrewAI
+d-----        29/10/2025     15:26                CrewAI <- Repositório de interesse
 d-----        12/09/2025     12:52                Códigos
 ...
 ~~~
 
-## Acessando o projeto
+---
 
-Entre no diretório do projeto
+## 📂 Acessando o projeto
+
+Entre no diretório do projeto:
 
 ~~~bash
 cd CrewAI
 ~~~
 
+---
+
 ## 📦 Instalando dependências
 
-As dependências do projeto estão listadas no arquivo `requirements.txt`. Existem duas formas de instalar e executar este projeto: através do ambiente virtual python (mais seguro e recomendado) ou sem ambiente virtual. O processo de instalação é apresentado para ambos os métodos:
+As dependências do projeto estão listadas no arquivo `requirements.txt`.  
+Existem duas formas de instalar e executar este projeto: com ou sem ambiente virtual Python.
 
-### Com ambiente virtual
+### ✅ Com ambiente virtual (recomendado)
 
-1. Crie o ambiente virtual
+1. Crie o ambiente virtual:
 
 ~~~bash
 python -m venv virtual_env
 ~~~
 
-2. Entre no ambiente virtal
+2. Ative o ambiente virtual:
 
-* **Linux**:
+* **Linux / macOS:**
 ~~~bash
 source virtual_env/bin/activate
 ~~~ 
 
-* **Windows**:
+* **Windows:**
 ~~~bash
 virtual_env\Scripts\activate
 ~~~ 
 
-3. Instale as dependências
+3. Instale as dependências:
+
 ~~~bash
 pip install -r requirements.txt
 ~~~
 
-5. Para sair do ambiente virtual
+4. Para sair do ambiente virtual:
+
 ~~~bash
 deactivate
 ~~~
 
-### Sem ambiente virtual
+---
 
-1. Instale globalmente as dependências
+### ⚙️ Sem ambiente virtual
+
+1. Instale globalmente as dependências:
+
 ~~~bash
 pip install -r requirements.txt
 ~~~
 
-## Configure o projeto
+---
 
-Na classe `Config` existe um conjunto de variáveis para o correto funcionamento do projeto. Estas variáveis são carregadas de um arquivo **.env** que, por questões de segurança, não é compartilhado neste repositório. Entretanto, o mesmo pode ser criado seguindo a estrutura abaixo:
+## 🔧 Configurando o projeto
 
-~~~
+O arquivo `config.py` carrega variáveis de ambiente do arquivo **.env**, responsável pelas configurações de API e Flask.  
+Por motivos de segurança, o `.env` não é compartilhado neste repositório.  
+Crie-o manualmente seguindo o exemplo abaixo:
+
+~~~env
 WIKIPEDIA_URL="https://pt.wikipedia.org/w/api.php"
 
 FLASK_IP="0.0.0.0"
@@ -101,78 +119,150 @@ MAX_WORDS=1000
 MIN_WORDS=300
 ~~~
 
-Onde:
+**Descrição das variáveis:**
 
-- `WIKIPEDIA_URL`: é o Url de acesso à API do Wilipedia - **não precisa alterar**;
-- `FLASK_IP`: é o range de ips permitidos no serviço Flask - **mantenha 0.0.0.0 para aceitar todas as requisições**;
-- `FLASK_PORT`: é a porta usada para acessar o serviço na máquina local - **Não precisa alterar**;
-- `FLASK_DEBUG`: ativa ou desativa o modo de debug do Flask - **Por questões de segurança, mantenha desativado (False)**;
-- `AI_KEY`: chave da API do openrouter - **Altere para uma chave verdadeira, gerada no site *https://openrouter.ai/settings/keys***;
-- `AI_BASE`: site base para o acesso aos modelos - **Não precisa alterar**;
-- `AI_MODEL`: modelo padrão utilizado para gerar os artigos - **Outro modelo podem ser encontrados em *https://openrouter.ai/models***;
-- `MAX_WORDS`: número máximo permitido de palavras para um artigo - **Usado quando um número de palavras não é informado**;
-- `MIN_WORDS`: número minimo permitido de palavras - **Mesmo valor definido na descrição do desafio**.
+| Variável | Descrição |
+|-----------|------------|
+| `WIKIPEDIA_URL` | URL da API da Wikipedia — **não alterar** |
+| `FLASK_IP` | IP permitido pelo serviço Flask — **mantenha 0.0.0.0** |
+| `FLASK_PORT` | Porta usada pelo serviço Flask — **5000 por padrão** |
+| `FLASK_DEBUG` | Ativa o modo debug do Flask — **mantenha False em produção** |
+| `AI_KEY` | Chave de acesso à API do OpenRouter — obtenha em [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) |
+| `AI_BASE` | Endpoint da API do OpenRouter — **não alterar** |
+| `AI_MODEL` | Modelo padrão de IA — consulte opções em [openrouter.ai/models](https://openrouter.ai/models) |
+| `MAX_WORDS` | Número máximo de palavras por artigo |
+| `MIN_WORDS` | Número mínimo de palavras por artigo |
 
-## Executando o projeto
+---
 
-Uma vez criado o arquivo de variáveis `.env`, execute o comando abaixo dentro do diretório do projeto (com ou sem o ambiente virtual):
+## ▶️ Executando o projeto
+
+Após criar o arquivo `.env`, execute o sistema com o comando abaixo dentro do diretório do projeto:
 
 ~~~bash
 python3 controller.py
 ~~~
 
-## Utilizando o sistema
+---
 
-Após iniciar o projeto (`python3 controller.py`), o sistema expõe as rotas definidas em `Flask_service`. Existem dois modos principais de uso:
+## 🌐 Utilizando o sistema
 
-- Interface HTTP (Flask)
-    - Por padrão, o serviço Flask roda em `http://127.0.0.1:5000`.
-    - Endpoint principal (exemplo):
-        - `No navegador: 127.0.0.1:5000/article?topic=Futebol` — Gera um artigo sobre Futebol. Body JSON esperado:
-            ~~~json
-            {
-                "article": "O Futebol: O Esporte...", <- Pelo menos 300 palavras
-                "topic": "Futebol"
-            }
-            ~~~
-        - `GET /status` — Retorna status do serviço.
-    - Para testar localmente:
-        ~~~bash
-        curl -X POST http://127.0.0.1:5000/generate_article \
-            -H "Content-Type: application/json" \
-            -d '{"title":"AI no Brasil","keywords":["IA","automação"],"length":"medium"}'
-        ~~~
+Após iniciar o projeto, o Flask expõe as rotas configuradas em `Flask_service`.  
+Por padrão, o serviço roda em `http://127.0.0.1:5000`.
 
-Observação: ajuste as variáveis de ambiente em `.env` (por exemplo portas, chaves de API ou diretórios) conforme seu ambiente. 
+### Endpoints principais
 
-## ⚙️ Funcionamento
+- **Gerar artigo:**  
+  `GET /article?topic=Futebol` (http://127.0.0.1?topic=Futebol)  
+  Exemplo de resposta:
+  ~~~json
+  {
+      "article": "O Futebol é um dos esportes mais populares do mundo...",
+      "topic": "Futebol"
+  }
+  ~~~
 
-O sistema utiliza múltiplos agentes (Crew) que colaboram para gerar o conteúdo do artigo. Cada agente possui funções específicas (pesquisa e escrita) e comunica-se por meio de ferramentas definidas em `services/crew/tools.py`. O fluxo básico é:
+- **Verificar status:**  
+  `GET /status`  
+  Retorna o estado atual do serviço.
 
-1. `Flask`: Recebe requisição de geração (via API ou CLI).
-2. `Researcher`: Agente pesquisa fontes e coleta contexto.
-3. `Writer`: Agente de escrita monta rascunho com base em prompts e ferramentas.
-4. `Reviewer`: Agente de revisão aplica correções e validações.
-5. `Flask`: Retorna o resultado ao usuário.
+### Teste via cURL:
 
-### 📁 Estrutura do projeto
+~~~bash
+curl -X POST http://127.0.0.1:5000/generate_article \
+    -H "Content-Type: application/json" \
+    -d '{"title":"AI no Brasil","keywords":["IA","automação"],"length":"medium"}'
+~~~
+
+---
+
+## ⚙️ Funcionamento interno
+
+O **Article Generator** utiliza o paradigma de **multiagentes** do **CrewAI**, onde cada agente é responsável por uma etapa do processo de criação do artigo.
+
+### 🔁 Fluxo de execução
+
+1. **Flask** recebe a requisição de geração.
+2. **Researcher Agent** (pesquisador) busca informações na Wikipedia via `WikipediaTool`.
+3. **Writer Agent** (escritor) cria o artigo base com base nos dados pesquisados.
+4. **Reviewer Agent** (revisor) revisa e reescreve o texto, gerando a versão final refinada.
+5. O artigo revisado é retornado ao cliente pela API Flask.
+
+Cada agente utiliza ferramentas específicas (`tools`) que encapsulam o acesso a APIs externas, prompts e modelos.
+
+---
+
+## 🧩 Estrutura do projeto
 
 ~~~bash
 CrewAI/
 │
-├── controller.py          # Ponto de entrada do sistema
-├── config.py              # Contém as variáveis do sistema
-├── requirements.txt       # Dependências do projeto
-└── services/              # Serviços externos 
-        ├── Flask_service      # Encapsula as rotas do Flask
-        └── crew/              # Arquivo do CrewAI
-                ├── Article.py     # Classe do Artigo
-                ├── Crew.py        # Serviço Crew
-                └── tools.py       # Tools usadas pelos agentes do Crew 
+├── controller.py                   # Ponto de entrada principal do sistema
+├── config.py                       # Configurações e variáveis de ambiente
+├── requirements.txt                # Dependências do projeto
+│
+├── models/
+│   └── Article.py                  # Modelo de dados do artigo
+│
+└── services/
+    ├── Flask_service/              # Rotas e inicialização do Flask
+    │   └── __init__.py
+    │
+    └── crew/                       # Módulos relacionados ao CrewAI
+        ├── Crew.py                 # Classe principal que orquestra os agentes
+        ├── crewAgents.py           # Definição dos agentes (Researcher, Writer, Reviewer)
+        └── crewTools.py            # Ferramentas usadas pelos agentes (Wikipedia, Article, Review)
 ~~~
 
-### Fluxo de execução
+---
 
-- Iniciar serviço: `python3 controller.py`
-- Receber requisição -> Disparar pipeline de agentes -> Gerar e revisar artigo -> Entregar resultado
-- Logs são gravados no console e, se configurado, em arquivo (`logging` configurável em `config.py`).
+## 🧠 Principais componentes
+O projeto foi desenvolvido baseando-se na arquitetura MVC, sendo portanto separado em serviços (`CrewAI`), visualização (`Flask`) e controle (`controller`). Abaixo são explicados os componentes desta estrutura:
+
+### `controller.py`
+É o ***coração*** do sistema, sendo responsável por instancias os serviços `Flask` e `Crew`. 
+
+### `services/Flask_service.py`
+Encapsula as rotas do Flask, sendo posteriormente importadas no controller. Até o momento, é definida apenas uma rota:
+- **/article**: recebe um tópico definido pelo usuário e realiza a chamada do objeto principal do serviço CrewAI (`Crew`). Por padrão, possuí dois parâmetros de entrada:
+    * `topic` (**obrigatório**): tópico escolhido pelo usuário. Ex.: Futebol.
+    * `words` (**opcional**): número minímo de palavras do artigo.  
+
+### `services/crew/Crew.py`
+Gerencia o pipeline completo: cria os agentes, executa as etapas de pesquisa, escrita e revisão, e retorna o artigo final como um objeto `Article`.
+
+### `services/crew/crewAgents.py`
+Define três agentes:
+- **Researcher:** busca e coleta dados.
+- **Writer:** gera o texto inicial.
+- **Reviewer:** revisa e reescreve o artigo final.
+
+### `services/crew/crewTools.py`
+Contém as ferramentas:
+- **WikipediaTool** — busca conteúdo diretamente da API do Wikipedia.  
+- **ArticleTool** — usa o modelo OpenRouter para redigir o texto inicial.  
+- **ReviewTool** — revisa e reescreve o texto, entregando a versão final aprimorada.
+
+### `models/Article.py`
+Contém a estrutura base doas artigos gerados
+- **topic** — tópico utilizado na geração do artigo
+- **article** — artigo gerado
+
+### `config.py`
+Contém as veriaveis globais do sistema, como:
+- **WikipediaUrl** — armazena a url da API do Wikipedia
+- **flaskIP** — range de endereços permitidos no serviço Flask
+- **flaskPort** — porta utilizada pelo dispositivo para acessar o serviço flask
+- **AI_KEY** — chave de API do OpenRouter
+- **AI_BASE** — endereço de IP base usado pelo OpenRouter
+- **AI_MODEL** — modelo de IA utilizado para as predições
+- **MAX_WORDS** — Número máximo de palavras de um artigo
+- **MIN_WORDS** — Número minímo de palavras de um artigo
+---
+
+## Diagrama de classes
+
+
+
+## Diagrama de sequência
+

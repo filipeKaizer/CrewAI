@@ -15,7 +15,7 @@ class FlaskService:
                 topic = request.args.get('topic', type=str)
                 words = request.args.get('words', type=int)
 
-                article = controller.Crew.generate_article(topic=topic, words=300)
+                article = controller.Crew.generate_article(topic=topic, words=words)
                 
                 return jsonify({
                     'topic': article.topic,

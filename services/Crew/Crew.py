@@ -2,7 +2,7 @@
 CrewAI usando ChatGPT (OpenAI) diretamente, sem LangChain-Google.
 """
 
-from crewai import Agent, Task, Crew as CrewBase
+from crewai import Agent, Task
 from services.crew.tools import WikipediaTool, ArticleTool
 from services.crew.Article import Article
 from openai import OpenAI

@@ -4,7 +4,6 @@ salvas em uma classe especifica, juntamente com um .env.
 '''
 from dotenv import load_dotenv
 import os
-from google.oauth2 import service_account
 
 class Config:
     def __init__(self):

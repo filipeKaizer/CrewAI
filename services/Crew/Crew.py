@@ -24,7 +24,7 @@ class Crew:
         # Agentes
         self.agents = CrewAgents()
 
-    def generate_article(self, topic: str, words: int = 300) -> Article:
+    def generate_article(self, topic: str, words: int) -> Article:
         """
         Geração de artigo em três etapas: pesquisa, escrita e revisão.
         """
@@ -33,7 +33,7 @@ class Crew:
             return Article(topic=None, text=None)
 
         # Ajusta número de palavras dentro do limite
-        words = 300
+        words = words if (words and words <= self.controller.config.MAX_WORDS and words >= self.controller.config.MIN_WORDS) else self.controller.config.MIN_WORDS
 
         try:
             # Pesquisa

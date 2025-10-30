@@ -169,9 +169,17 @@ Por padrão, o serviço roda em `http://127.0.0.1:5000`.
 ### Teste via cURL:
 
 ~~~bash
-curl -X POST http://127.0.0.1:5000/generate_article \
-    -H "Content-Type: application/json" \
-    -d '{"title":"AI no Brasil","keywords":["IA","automação"],"length":"medium"}'
+curl -X curl -X GET "http://127.0.0.1:5000/article?topic=Futebol"
+~~~
+
+### Saída esperada
+Se a sua requisição ocorrer corretamente, o resultado deverá ser parecido com o mostrado a seguir:
+
+~~~bash
+{
+  "article": "**O Futebol: Um Fen\u00f4meno Cultural e Esportivo Global**  \n\nO futebol, conhecido [...]",
+  "topic": "Futebol"
+}
 ~~~
 
 ---
@@ -259,10 +267,3 @@ Contém as veriaveis globais do sistema, como:
 - **MAX_WORDS** — Número máximo de palavras de um artigo
 - **MIN_WORDS** — Número minímo de palavras de um artigo
 ---
-
-## Diagrama de classes
-
-
-
-## Diagrama de sequência
-
